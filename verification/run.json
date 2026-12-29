@@ -1,0 +1,84 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_commit": "ea92abbe65745c149c794edddedf95255bfe7e69",
+  "source_repo": "AlexZander-666/rectangular-packed-centers",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "build_log_sha256": "ec21a80e3beca2ddfc238e24b771a56f8383b2ac696ea9839d9235bdf10df796",
+  "kernel_log_sha256": "18a622289cb86b43a21e2f995b182353d19d6f0a25df84dc904d5f2d127bf6a6",
+  "kernel_log": "verification/kernel.log",
+  "dependency_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "project_source_sha256": {
+    "lean/Board.lean": "794319902bf81fdd8661599df182707df20a77264d9d7f3ba19a9d9454557fa1",
+    "lean/Budget.lean": "346da6d686d32f13d70db4a1be3e84f1d1c4c091e7d1d0f9a30b9d204116b3da",
+    "lean/Contracts.lean": "0360b392a6799eafa9f3cea8d58f77327aa5543e92190e4c99e44695377615ae",
+    "lean/Cost.lean": "538f8b2d39cf1aabc92c892195423b7d954b0ea704120b1c771860c82256bbf8",
+    "lean/Filling.lean": "bbcef08b3589e465cdd1a2ec831c5f8b656d0f82aaa4d35722b3d2f193c7d285",
+    "lean/Lower.lean": "92cc2fece61aa4a6f1198f964f4c4b0df7a138bc1e621e534e1baabe373723af",
+    "lean/Result.lean": "2593ab4b1a79f7ad1ffacb82b8a12a249d73484be4650afc825ae08b185c5f49",
+    "lean/Upper.lean": "570323d1ad78aca02a5b66acc376d19b1a134c51d97fcaef1c354a27e584af82",
+    "lean/lake-manifest.json": "c4b09c857474e68343a82a1c165982e65c7afaa715c39ed470304d1e2af4430b",
+    "lean/lakefile.toml": "75bf07c642ec24d2e85457e3c5ca65cfc23835500427f45df6fef3dbb956e1a6",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lean/verify.py": "00678cedfe490e7e3210f1e71372c7859f55f4e6b491817639c55930bb77e32c"
+  },
+  "local_replay_modules": [
+    "Budget",
+    "Board",
+    "Filling",
+    "Upper",
+    "Lower",
+    "Result",
+    "Cost",
+    "Contracts"
+  ],
+  "project_module_count": 8,
+  "claims": [
+    {
+      "claim_id": "rectangular-packed-maximum",
+      "proof_declaration": "Cross282.main_result",
+      "canonical_declaration": "Cross282.MainClaim",
+      "lean_file": "lean/Contracts.lean",
+      "natural_statement": "For every positive pair of board dimensions n,r and every occupancy 0 <= m <= n*r, the binary arithmetic algorithm returns the greatest number of occupied interior cells with all four orthogonal neighbours occupied, realized on one board of exactly m cells. With B = ceil(log2(n*r+2)), the trace takes at most 1048576 B^3 time units and 8192 B storage units in the defined bit model.",
+      "statement_hash": "5640c83ab0128e29e427e55742abfe53815e9aa846ffb89a02cd429e0756d07d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "claim_id": "rectangular-boundary-capacity",
+      "proof_declaration": "Cross282.capacity_exact",
+      "canonical_declaration": "Cross282.CapacityClaim",
+      "lean_file": "lean/Contracts.lean",
+      "natural_statement": "For every positive inner height H and width W and every nonnegative budget b, the largest size of a centre set in the rectangle whose full cross union has size at most its size plus b equals Cross282.capacity H W b. This value is attained.",
+      "statement_hash": "e443e7d839d19f339db5eb294817805a894df677b439648dda18ddb77015afcb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false,
+    "reason": "The proof works over arbitrary finite sets and natural numbers. No computational output or data file is used by a theorem."
+  },
+  "build": "Clean project checkout. Pinned dependency objects reused from the local Mathlib cache. Run LEAN_NUM_THREADS=1 lake env python3 -IB verify.py in lean.",
+  "platform": "DGX Spark, Linux on aarch64",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

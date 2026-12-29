@@ -1,0 +1,25 @@
++ leanchecker -v Budget
+replaying Budget
+exit 0 elapsed 4.574
++ leanchecker -v Board
+replaying Board
+exit 0 elapsed 3.68
++ leanchecker -v Filling
+replaying Filling
+exit 0 elapsed 3.847
++ leanchecker -v Upper
+replaying Upper
+exit 0 elapsed 3.906
++ leanchecker -v Lower
+replaying Lower
+exit 0 elapsed 3.849
++ leanchecker -v Result
+replaying Result
+exit 0 elapsed 4.08
++ leanchecker -v Cost
+replaying Cost
+exit 0 elapsed 3.606
++ leanchecker -v Contracts
+replaying Contracts
+exit 0 elapsed 4.078
+Tue Dec 29 02:11:52 UTC 2026

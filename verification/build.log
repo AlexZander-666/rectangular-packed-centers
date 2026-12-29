@@ -1,0 +1,561 @@
+Tue Dec 29 02:10:39 UTC 2026
+ea92abbe65745c149c794edddedf95255bfe7e69
+aarch64
+Python 3.12.3
+142602 boards checked, diagonal control separated, large strips passed
+1
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
++ lean --version
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0 elapsed 0.104
+Budget.lean 346da6d686d32f13d70db4a1be3e84f1d1c4c091e7d1d0f9a30b9d204116b3da
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Budget.olean Budget.lean
+exit 0 elapsed 7.574
+Board.lean 794319902bf81fdd8661599df182707df20a77264d9d7f3ba19a9d9454557fa1
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Board.olean Board.lean
+exit 0 elapsed 2.261
+Filling.lean bbcef08b3589e465cdd1a2ec831c5f8b656d0f82aaa4d35722b3d2f193c7d285
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Filling.olean Filling.lean
+exit 0 elapsed 3.854
+Upper.lean 570323d1ad78aca02a5b66acc376d19b1a134c51d97fcaef1c354a27e584af82
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Upper.olean Upper.lean
+exit 0 elapsed 4.701
+Lower.lean 92cc2fece61aa4a6f1198f964f4c4b0df7a138bc1e621e534e1baabe373723af
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Lower.olean Lower.lean
+exit 0 elapsed 5.202
+Result.lean 2593ab4b1a79f7ad1ffacb82b8a12a249d73484be4650afc825ae08b185c5f49
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Result.olean Result.lean
+exit 0 elapsed 2.01
+Cost.lean 538f8b2d39cf1aabc92c892195423b7d954b0ea704120b1c771860c82256bbf8
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Cost.olean Cost.lean
+exit 0 elapsed 6.946
+Contracts.lean 0360b392a6799eafa9f3cea8d58f77327aa5543e92190e4c99e44695377615ae
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Contracts.olean Contracts.lean
+exit 0 elapsed 1.892
++ lean -j1 -DwarningAsError=true .lake/Verification.lean
+def Cross282.g : ℕ → ℕ :=
+fun d => (d + 1) / 2 * ((d + 2) / 2)
+Cross282.g_square : ∀ (d : ℕ), Cross282.g d = (d + 1) * (d + 1) / 4
+'Cross282.g_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross282.g_step : ∀ (d : ℕ), Cross282.g (d + 1) = Cross282.g d + (d + 2) / 2
+'Cross282.g_step' depends on axioms: [propext, Quot.sound]
+Cross282.g_pair : ∀ (d : ℕ), Cross282.g (d + 2) = Cross282.g d + d + 2
+'Cross282.g_pair' depends on axioms: [propext, Quot.sound]
+def Cross282.saving : List ℕ → ℕ :=
+fun x => List.brecOn x Cross282.saving._f
+def Cross282.missing : List ℕ → ℕ :=
+fun x => List.brecOn x Cross282.missing._f
+Cross282.saving_bounds : ∀ (u : List ℕ), Cross282.saving u ≤ 2 * u.length ∧ Cross282.saving u ≤ u.sum
+'Cross282.saving_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross282.side_lower : ∀ (u : List ℕ), Cross282.g (Cross282.saving u) ≤ Cross282.missing u
+'Cross282.side_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.steep : ℕ → ℕ → List ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → List ℕ) x Cross282.steep._f x_1
+Cross282.side_exact : ∀ (n d : ℕ),
+  d ≤ 2 * n →
+    (Cross282.steep n d).length = n ∧
+      (Cross282.steep n d).sum = d ∧
+        Cross282.saving (Cross282.steep n d) = d ∧ Cross282.missing (Cross282.steep n d) = Cross282.g d
+'Cross282.side_exact' depends on axioms: [propext, Quot.sound]
+def Cross282.G : ℕ → ℕ :=
+fun d => Cross282.g (d / 2) + Cross282.g ((d + 1) / 2)
+Cross282.G_step : ∀ (d : ℕ), Cross282.G (d + 1) = Cross282.G d + (d / 2 + 2) / 2
+'Cross282.G_step' depends on axioms: [propext, Quot.sound]
+@Cross282.G_mono : ∀ {x y : ℕ}, x ≤ y → Cross282.G x ≤ Cross282.G y
+'Cross282.G_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross282.balance : ∀ (a b : ℕ), Cross282.G (a + b) ≤ Cross282.g a + Cross282.g b
+'Cross282.balance' depends on axioms: [propext, Quot.sound]
+Cross282.two_steps : ∀ (d h : ℕ), d + 2 ≤ 2 * h → Cross282.G d ≤ Cross282.G (d - 2) + h
+'Cross282.two_steps' depends on axioms: [propext, Quot.sound]
+def Cross282.area : ℕ → ℕ → ℕ → ℕ :=
+fun h w b => h * w - Cross282.G (2 * (h + w) - b)
+Cross282.area_symm : ∀ (h w b : ℕ), Cross282.area h w b = Cross282.area w h b
+'Cross282.area_symm' does not depend on any axioms
+Cross282.area_step : ∀ (h w b : ℕ), 0 < h → 2 * (w + 1) + 2 ≤ b → Cross282.area h w b ≤ Cross282.area h (w + 1) b
+'Cross282.area_step' depends on axioms: [propext, Quot.sound]
+@Cross282.width_mono : ∀ {h w W b : ℕ}, 0 < h → w ≤ W → 2 * W + 2 ≤ b → Cross282.area h w b ≤ Cross282.area h W b
+'Cross282.width_mono' depends on axioms: [propext, Quot.sound]
+@Cross282.area_mono : ∀ {h w H W b : ℕ},
+  0 < h → 0 < w → h ≤ H → w ≤ W → 2 * H + 2 ≤ b → 2 * W + 2 ≤ b → Cross282.area h w b ≤ Cross282.area H W b
+'Cross282.area_mono' depends on axioms: [propext, Quot.sound]
+Cross282.split_witness : ∀ (h w b : ℕ),
+  0 < h →
+    0 < w →
+      2 * h + 2 ≤ b →
+        2 * w + 2 ≤ b →
+          ∃ v x y,
+            0 < v ∧
+              v ≤ w ∧
+                x < v ∧
+                  y < v ∧
+                    (x + 1) / 2 + (y + 1) / 2 < h ∧
+                      2 * (h + v) ≤ b + x + y ∧ h * v - (Cross282.g x + Cross282.g y) = Cross282.area h w b
+'Cross282.split_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.rows : List ℕ → List ℕ → ℕ :=
+fun u v => 1 + u.length + v.length
+def Cross282.mass : ℕ → List ℕ → List ℕ → ℕ :=
+fun w u v => Cross282.rows u v * w - (Cross282.missing u + Cross282.missing v)
+def Cross282.Fits : ℕ → ℕ → ℕ → ℕ → List ℕ → List ℕ → Prop :=
+fun H W b w u v =>
+  0 < w ∧
+    w ≤ W ∧
+      u.sum < w ∧
+        v.sum < w ∧ Cross282.rows u v ≤ H ∧ 2 * (Cross282.rows u v + w) ≤ b + Cross282.saving u + Cross282.saving v
+def Cross282.capacity : ℕ → ℕ → ℕ → ℕ :=
+fun H W b => if b < 4 then 0 else Cross282.area (min H ((b - 2) / 2)) (min W ((b - 2) / 2)) b
+@Cross282.fit_bounds : ∀ {H W b w : ℕ} {u v : List ℕ},
+  Cross282.Fits H W b w u v → 2 * Cross282.rows u v + 2 ≤ b ∧ 2 * w + 2 ≤ b ∧ 4 ≤ b
+'Cross282.fit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.profile_upper : ∀ {H W b w : ℕ} {u v : List ℕ},
+  Cross282.Fits H W b w u v → Cross282.mass w u v ≤ Cross282.capacity H W b
+'Cross282.profile_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.profile_attains : ∀ {H W b : ℕ},
+  0 < H → 0 < W → 4 ≤ b → ∃ w u v, Cross282.Fits H W b w u v ∧ Cross282.mass w u v = Cross282.capacity H W b
+'Cross282.profile_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.profile_iff : ∀ {H W b k : ℕ},
+  0 < H → 0 < W → 0 < k → ((∃ w u v, Cross282.Fits H W b w u v ∧ k ≤ Cross282.mass w u v) ↔ k ≤ Cross282.capacity H W b)
+'Cross282.profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.bisect : (P : ℕ → Prop) → [DecidablePred P] → ℕ → ℕ → ℕ → ℕ :=
+fun P [DecidablePred P] x x_1 x_2 => Nat.brecOn (motive := fun x => ℕ → ℕ → ℕ) x (Cross282.bisect._f P) x_1 x_2
+Cross282.bisect_spec : ∀ (P : ℕ → Prop) [inst : DecidablePred P],
+  (∀ (i j : ℕ), i ≤ j → P j → P i) →
+    ∀ (steps lo hi : ℕ),
+      P lo →
+        lo ≤ hi →
+          hi - lo < 2 ^ steps →
+            P (Cross282.bisect P steps lo hi) ∧
+              Cross282.bisect P steps lo hi ≤ hi ∧ ∀ k ≤ hi, P k → k ≤ Cross282.bisect P steps lo hi
+'Cross282.bisect_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Cross282.can : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun H W m k => k ≤ m ∧ k ≤ Cross282.capacity H W (m - k)
+@Cross282.can_down : ∀ {H W : ℕ}, 0 < H → 0 < W → ∀ (m i j : ℕ), i ≤ j → Cross282.can H W m j → Cross282.can H W m i
+'Cross282.can_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.selectCount : ℕ → ℕ → ℕ → ℕ :=
+fun H W m =>
+  have z := min (H * W) m;
+  Cross282.bisect (Cross282.can H W m) (z.log2 + 1) 0 z
+@Cross282.select_spec : ∀ {H W : ℕ},
+  0 < H →
+    0 < W →
+      ∀ (m : ℕ),
+        Cross282.can H W m (Cross282.selectCount H W m) ∧
+          Cross282.selectCount H W m ≤ min (H * W) m ∧
+            ∀ k ≤ min (H * W) m, Cross282.can H W m k → k ≤ Cross282.selectCount H W m
+'Cross282.select_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.cells : ℕ → List ℕ → ℕ :=
+fun x x_1 => List.brecOn (motive := fun x => ℕ → ℕ) x_1 Cross282.cells._f x
+def Cross282.covered : ℕ → List ℕ → ℕ :=
+fun x x_1 => List.brecOn (motive := fun x => ℕ → ℕ) x_1 Cross282.covered._f x
+Cross282.cells_identity : ∀ (w : ℕ) (u : List ℕ), u.sum < w → Cross282.cells w u + Cross282.missing u = u.length * w
+'Cross282.cells_identity' depends on axioms: [propext, Quot.sound]
+Cross282.covered_identity : ∀ (w : ℕ) (u : List ℕ),
+  u.sum < w → Cross282.covered w u + Cross282.saving u = Cross282.cells w u + 2 * u.length + w
+'Cross282.covered_identity' depends on axioms: [propext, Quot.sound]
+def Cross282.centers : ℕ → List ℕ → List ℕ → ℕ :=
+fun w u v => w + Cross282.cells w u + Cross282.cells w v
+def Cross282.unionCount : ℕ → List ℕ → List ℕ → ℕ :=
+fun w u v => w + 2 + Cross282.covered w u + Cross282.covered w v
+Cross282.center_mass : ∀ (w : ℕ) (u v : List ℕ), u.sum < w → v.sum < w → Cross282.centers w u v = Cross282.mass w u v
+'Cross282.center_mass' depends on axioms: [propext, Quot.sound]
+Cross282.union_formula : ∀ (w : ℕ) (u v : List ℕ),
+  u.sum < w →
+    v.sum < w →
+      Cross282.unionCount w u v + Cross282.saving u + Cross282.saving v =
+        Cross282.centers w u v + 2 * (Cross282.rows u v + w)
+'Cross282.union_formula' depends on axioms: [propext, Quot.sound]
+def Cross282.rowFeasible : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun H W m k =>
+  k = 0 ∨
+    k ≤ m ∧
+      ∃ w u v,
+        0 < w ∧
+          w ≤ W ∧
+            u.sum < w ∧
+              v.sum < w ∧
+                Cross282.rows u v ≤ H ∧
+                  k ≤ Cross282.centers w u v ∧ k + Cross282.unionCount w u v ≤ m + Cross282.centers w u v
+@Cross282.numeric_iff_rows : ∀ {H W : ℕ},
+  0 < H → 0 < W → ∀ (m k : ℕ), Cross282.can H W m k ↔ Cross282.rowFeasible H W m k
+'Cross282.numeric_iff_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.select_rows : ∀ {H W : ℕ},
+  0 < H →
+    0 < W →
+      ∀ (m : ℕ),
+        Cross282.rowFeasible H W m (Cross282.selectCount H W m) ∧
+          ∀ (k : ℕ), Cross282.rowFeasible H W m k → k ≤ Cross282.selectCount H W m
+'Cross282.select_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Cross282.Point : Type :=
+ℕ × ℕ
+def Cross282.box : ℕ → ℕ → Finset Cross282.Point :=
+fun n r => Finset.range n ×ˢ Finset.range r
+def Cross282.inside : ℕ → ℕ → Finset Cross282.Point :=
+fun H W => Finset.Icc 1 H ×ˢ Finset.Icc 1 W
+def Cross282.cross : Cross282.Point → Finset Cross282.Point :=
+fun p => {p, (p.1 - 1, p.2), (p.1 + 1, p.2), (p.1, p.2 - 1), (p.1, p.2 + 1)}
+def Cross282.halo : Finset Cross282.Point → Finset Cross282.Point :=
+fun A => A.biUnion Cross282.cross
+def Cross282.full : ℕ → ℕ → Finset Cross282.Point → Finset Cross282.Point :=
+fun n r B => {p ∈ Cross282.inside (n - 2) (r - 2) | Cross282.cross p ⊆ B}
+@Cross282.halo_in_board : ∀ {n r : ℕ} {A : Finset Cross282.Point},
+  A ⊆ Cross282.inside (n - 2) (r - 2) → Cross282.halo A ⊆ Cross282.box n r
+'Cross282.halo_in_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.private_cell : ∀ {H W : ℕ} {A : Finset Cross282.Point},
+  A ⊆ Cross282.inside H W → 0 < A.card → ∃ p ∈ A, Cross282.halo (A.erase p) ⊂ Cross282.halo A
+'Cross282.private_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.prune : ∀ {H W k : ℕ},
+  ∀ A ⊆ Cross282.inside H W,
+    k ≤ A.card → ∃ S ⊆ A, S.card = k ∧ (Cross282.halo S).card + A.card ≤ (Cross282.halo A).card + k
+'Cross282.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.realized : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun n r m k => ∃ B ⊆ Cross282.box n r, B.card = m ∧ k ≤ (Cross282.full n r B).card
+@Cross282.fill : ∀ {n r m : ℕ},
+  m ≤ n * r → ∀ S ⊆ Cross282.inside (n - 2) (r - 2), (Cross282.halo S).card ≤ m → Cross282.realized n r m S.card
+'Cross282.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.zero_realized : ∀ {n r m : ℕ}, m ≤ n * r → Cross282.realized n r m 0
+'Cross282.zero_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.full_halo : ∀ {n r : ℕ} (B : Finset Cross282.Point), Cross282.halo (Cross282.full n r B) ⊆ B
+'Cross282.full_halo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.rows_more : ∀ {H W m m' k : ℕ}, Cross282.rowFeasible H W m k → m ≤ m' → Cross282.rowFeasible H W m' k
+'Cross282.rows_more' depends on axioms: [propext, Quot.sound]
+def Cross282.optimum : ℕ → ℕ → ℕ → ℕ :=
+fun n r m => if n < 3 ∨ r < 3 then 0 else Cross282.selectCount (n - 2) (r - 2) m
+def Cross282.isMaximum : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun n r m k =>
+  (∃ B ⊆ Cross282.box n r, B.card = m ∧ (Cross282.full n r B).card = k) ∧
+    ∀ B ⊆ Cross282.box n r, B.card = m → (Cross282.full n r B).card ≤ k
+@Cross282.thin : ∀ {n r m : ℕ}, m ≤ n * r → n < 3 ∨ r < 3 → Cross282.isMaximum n r m 0
+'Cross282.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.geometric_upper : ∀ {H W : ℕ},
+  ∀ A ⊆ Cross282.inside H W, Cross282.rowFeasible H W (Cross282.halo A).card A.card
+'Cross282.geometric_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.geometric_lower : ∀ {H W w : ℕ} {u v : List ℕ},
+  0 < w →
+    w ≤ W →
+      u.sum < w →
+        v.sum < w →
+          Cross282.rows u v ≤ H →
+            ∃ A ⊆ Cross282.inside H W,
+              A.card = Cross282.centers w u v ∧ (Cross282.halo A).card ≤ Cross282.unionCount w u v
+'Cross282.geometric_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.realize_rows : ∀ {n r m k : ℕ},
+  m ≤ n * r → Cross282.rowFeasible (n - 2) (r - 2) m k → Cross282.realized n r m k
+'Cross282.realize_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.bound_board : ∀ {n r m : ℕ} (B : Finset Cross282.Point),
+  B.card = m → Cross282.rowFeasible (n - 2) (r - 2) m (Cross282.full n r B).card
+'Cross282.bound_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.BoardClaim : Prop :=
+∀ (n r m : ℕ), 0 < n → 0 < r → m ≤ n * r → Cross282.isMaximum n r m (Cross282.optimum n r m)
+Cross282.board_maximum : Cross282.BoardClaim
+'Cross282.board_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.Cost.bits : ℕ → ℕ :=
+fun x => x.log2 + 1
+def Cross282.Cost.B : ℕ → ℕ → ℕ :=
+fun n r => Cross282.Cost.bits (n * r + 1)
+@Cross282.Cost.bits_le : ∀ {x k : ℕ}, 0 < k → x < 2 ^ k → Cross282.Cost.bits x ≤ k
+'Cross282.Cost.bits_le' depends on axioms: [propext]
+Cross282.Cost.B_le_iff : ∀ (n r k : ℕ), Cross282.Cost.B n r ≤ k ↔ 2 + n * r ≤ 2 ^ k
+'Cross282.Cost.B_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Cross282.Cost.Op : Type
+number of parameters: 0
+constructors:
+Cross282.Cost.Op.copy : Cross282.Cost.Op
+Cross282.Cost.Op.add : Cross282.Cost.Op
+Cross282.Cost.Op.sub : Cross282.Cost.Op
+Cross282.Cost.Op.mul : Cross282.Cost.Op
+Cross282.Cost.Op.half : Cross282.Cost.Op
+Cross282.Cost.Op.quarter : Cross282.Cost.Op
+Cross282.Cost.Op.minimum : Cross282.Cost.Op
+Cross282.Cost.Op.lg : Cross282.Cost.Op
+Cross282.Cost.Op.lt : Cross282.Cost.Op
+Cross282.Cost.Op.le : Cross282.Cost.Op
+structure Cross282.Cost.Instr : Type
+number of parameters: 0
+fields:
+  Cross282.Cost.Instr.op : Cross282.Cost.Op
+  Cross282.Cost.Instr.x : ℕ
+  Cross282.Cost.Instr.y : ℕ
+constructor:
+  Cross282.Cost.Instr.mk (op : Cross282.Cost.Op) (x y : ℕ) : Cross282.Cost.Instr
+def Cross282.Cost.Instr.val : Cross282.Cost.Instr → ℕ :=
+fun i =>
+  match i.op with
+  | Cross282.Cost.Op.copy => i.x
+  | Cross282.Cost.Op.add => i.x + i.y
+  | Cross282.Cost.Op.sub => i.x - i.y
+  | Cross282.Cost.Op.mul => i.x * i.y
+  | Cross282.Cost.Op.half => i.x / 2
+  | Cross282.Cost.Op.quarter => i.x / 4
+  | Cross282.Cost.Op.minimum => min i.x i.y
+  | Cross282.Cost.Op.lg => i.x.log2
+  | Cross282.Cost.Op.lt => if i.x < i.y then 1 else 0
+  | Cross282.Cost.Op.le => if i.x ≤ i.y then 1 else 0
+def Cross282.Cost.Instr.width : Cross282.Cost.Instr → ℕ :=
+fun i => max (Cross282.Cost.bits i.x) (max (Cross282.Cost.bits i.y) (Cross282.Cost.bits i.val))
+def Cross282.Cost.Instr.time : Cross282.Cost.Instr → ℕ :=
+fun i =>
+  match i.op with
+  | Cross282.Cost.Op.mul => 64 * i.width ^ 2
+  | Cross282.Cost.Op.lg => 64 * i.width ^ 2
+  | x => 64 * i.width
+def Cross282.Cost.Instr.work : Cross282.Cost.Instr → ℕ :=
+fun i => 16 * i.width
+@[reducible] def Cross282.Cost.Block : Type :=
+List Cross282.Cost.Instr
+def Cross282.Cost.ticks : Cross282.Cost.Block → ℕ :=
+fun x => List.brecOn x Cross282.Cost.ticks._f
+def Cross282.Cost.slots : Cross282.Cost.Block → ℕ :=
+fun x => List.brecOn x Cross282.Cost.slots._f
+def Cross282.Cost.time : List Cross282.Cost.Block → ℕ :=
+fun x => List.brecOn x Cross282.Cost.time._f
+def Cross282.Cost.space : List Cross282.Cost.Block → ℕ :=
+fun x => List.brecOn x Cross282.Cost.space._f
+def Cross282.Cost.limit : ℕ → ℕ :=
+fun a => (8 * a) ^ 2
+def Cross282.Cost.Fits : ℕ → Cross282.Cost.Instr → Prop :=
+fun a i => i.x ≤ Cross282.Cost.limit a ∧ i.y ≤ Cross282.Cost.limit a ∧ i.val ≤ Cross282.Cost.limit a
+def Cross282.Cost.Safe : ℕ → Cross282.Cost.Block → Prop :=
+fun a f => ∀ i ∈ f, Cross282.Cost.Fits a i
+def Cross282.Cost.Small : ℕ → Cross282.Cost.Block → Prop :=
+fun a f => List.length f ≤ 64 ∧ Cross282.Cost.Safe a f
+@Cross282.Cost.width_le : ∀ {a : ℕ} (i : Cross282.Cost.Instr),
+  Cross282.Cost.Fits a i → i.width ≤ 8 * Cross282.Cost.bits a
+'Cross282.Cost.width_le' depends on axioms: [propext, Quot.sound]
+@Cross282.Cost.trace_cost : ∀ {a : ℕ} (fs : List Cross282.Cost.Block),
+  (∀ f ∈ fs, Cross282.Cost.Small a f) →
+    Cross282.Cost.time fs ≤ fs.length * (262144 * Cross282.Cost.bits a ^ 2) ∧
+      Cross282.Cost.space fs ≤ 8192 * Cross282.Cost.bits a
+'Cross282.Cost.trace_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.Cost.lossCode : ℕ → ℕ × Cross282.Cost.Block :=
+fun t =>
+  have u := { op := Cross282.Cost.Op.add, x := t, y := 1 };
+  have v := { op := Cross282.Cost.Op.mul, x := u.val, y := u.val };
+  have z := { op := Cross282.Cost.Op.quarter, x := v.val, y := 4 };
+  (z.val, [u, v, z])
+Cross282.Cost.loss_value : ∀ (t : ℕ), (Cross282.Cost.lossCode t).1 = Cross282.g t
+'Cross282.Cost.loss_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.Cost.areaCode : ℕ → ℕ → ℕ → ℕ × Cross282.Cost.Block :=
+fun h w b =>
+  have s := { op := Cross282.Cost.Op.add, x := h, y := w };
+  have t := { op := Cross282.Cost.Op.mul, x := 2, y := s.val };
+  have d := { op := Cross282.Cost.Op.sub, x := t.val, y := b };
+  have p := { op := Cross282.Cost.Op.mul, x := h, y := w };
+  have l := { op := Cross282.Cost.Op.half, x := d.val, y := 2 };
+  have u := { op := Cross282.Cost.Op.add, x := d.val, y := 1 };
+  have r := { op := Cross282.Cost.Op.half, x := u.val, y := 2 };
+  have x := Cross282.Cost.lossCode l.val;
+  have y := Cross282.Cost.lossCode r.val;
+  have v := { op := Cross282.Cost.Op.sub, x := p.val, y := x.1 };
+  have z := { op := Cross282.Cost.Op.sub, x := v.val, y := y.1 };
+  (z.val, [s, t, d, p, l, u, r] ++ x.2 ++ y.2 ++ [v, z])
+Cross282.Cost.area_value : ∀ (h w b : ℕ), (Cross282.Cost.areaCode h w b).1 = Cross282.area h w b
+'Cross282.Cost.area_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.Cost.capCode : ℕ → ℕ → ℕ → ℕ × Cross282.Cost.Block :=
+fun H W b =>
+  have c := { op := Cross282.Cost.Op.lt, x := b, y := 4 };
+  if c.val = 1 then (0, [c])
+  else
+    have u := { op := Cross282.Cost.Op.sub, x := b, y := 2 };
+    have l := { op := Cross282.Cost.Op.half, x := u.val, y := 2 };
+    have h := { op := Cross282.Cost.Op.minimum, x := H, y := l.val };
+    have w := { op := Cross282.Cost.Op.minimum, x := W, y := l.val };
+    have z := Cross282.Cost.areaCode h.val w.val b;
+    (z.1, [c, u, l, h, w] ++ z.2)
+Cross282.Cost.cap_value : ∀ (H W b : ℕ), (Cross282.Cost.capCode H W b).1 = Cross282.capacity H W b
+'Cross282.Cost.cap_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.Cost.testCode : ℕ → ℕ → ℕ → ℕ → ℕ × Cross282.Cost.Block :=
+fun H W m k =>
+  have le := { op := Cross282.Cost.Op.le, x := k, y := m };
+  have b := { op := Cross282.Cost.Op.sub, x := m, y := k };
+  have c := Cross282.Cost.capCode H W b.val;
+  have ok := { op := Cross282.Cost.Op.le, x := k, y := c.1 };
+  have ans := { op := Cross282.Cost.Op.minimum, x := le.val, y := ok.val };
+  (ans.val, [le, b] ++ c.2 ++ [ok, ans])
+Cross282.Cost.test_value : ∀ (H W m k : ℕ), (Cross282.Cost.testCode H W m k).1 = 1 ↔ Cross282.can H W m k
+'Cross282.Cost.test_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Cross282.Cost.Next : Type
+number of parameters: 0
+fields:
+  Cross282.Cost.Next.lo : ℕ
+  Cross282.Cost.Next.hi : ℕ
+  Cross282.Cost.Next.code : Cross282.Cost.Block
+constructor:
+  Cross282.Cost.Next.mk (lo hi : ℕ) (code : Cross282.Cost.Block) : Cross282.Cost.Next
+def Cross282.Cost.advance : ℕ → ℕ → ℕ → ℕ → ℕ → Cross282.Cost.Next :=
+fun H W m lo hi =>
+  have s := { op := Cross282.Cost.Op.add, x := lo, y := hi };
+  have u := { op := Cross282.Cost.Op.add, x := s.val, y := 1 };
+  have k := { op := Cross282.Cost.Op.half, x := u.val, y := 2 };
+  have t := Cross282.Cost.testCode H W m k.val;
+  have v := { op := Cross282.Cost.Op.sub, x := k.val, y := 1 };
+  have f := [s, u, k] ++ t.2 ++ [v];
+  if t.1 = 1 then { lo := k.val, hi := hi, code := f } else { lo := lo, hi := v.val, code := f }
+def Cross282.Cost.control : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Cross282.Cost.Block :=
+fun H W m t lo hi =>
+  [{ op := Cross282.Cost.Op.copy, x := H, y := 0 }, { op := Cross282.Cost.Op.copy, x := W, y := 0 },
+    { op := Cross282.Cost.Op.copy, x := m, y := 0 }, { op := Cross282.Cost.Op.copy, x := t, y := 0 },
+    { op := Cross282.Cost.Op.copy, x := lo, y := 0 }, { op := Cross282.Cost.Op.copy, x := hi, y := 0 },
+    { op := Cross282.Cost.Op.lt, x := t, y := 1 }, { op := Cross282.Cost.Op.lt, x := lo, y := hi },
+    { op := Cross282.Cost.Op.sub, x := t, y := 1 }]
+structure Cross282.Cost.Run : Type
+number of parameters: 0
+fields:
+  Cross282.Cost.Run.answer : ℕ
+  Cross282.Cost.Run.rounds : ℕ
+  Cross282.Cost.Run.trace : List Cross282.Cost.Block
+constructor:
+  Cross282.Cost.Run.mk (answer rounds : ℕ) (trace : List Cross282.Cost.Block) : Cross282.Cost.Run
+def Cross282.Cost.Run.push : Cross282.Cost.Run → Cross282.Cost.Block → Cross282.Cost.Run :=
+fun z f => { answer := z.answer, rounds := z.rounds + 1, trace := f :: z.trace }
+def Cross282.Cost.search : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Cross282.Cost.Run :=
+fun H W m x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => ℕ → ℕ → Cross282.Cost.Run) x (Cross282.Cost.search._f H W m) x_1 x_2
+Cross282.Cost.search_value : ∀ (H W m t lo hi : ℕ),
+  (Cross282.Cost.search H W m t lo hi).answer = Cross282.bisect (Cross282.can H W m) t lo hi
+'Cross282.Cost.search_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Cross282.Cost.Setup : Type
+number of parameters: 0
+fields:
+  Cross282.Cost.Setup.height : ℕ
+  Cross282.Cost.Setup.width : ℕ
+  Cross282.Cost.Setup.upper : ℕ
+  Cross282.Cost.Setup.fuel : ℕ
+  Cross282.Cost.Setup.code : Cross282.Cost.Block
+constructor:
+  Cross282.Cost.Setup.mk (height width upper fuel : ℕ) (code : Cross282.Cost.Block) : Cross282.Cost.Setup
+def Cross282.Cost.prepare : ℕ → ℕ → ℕ → Cross282.Cost.Setup :=
+fun n r m =>
+  have h := { op := Cross282.Cost.Op.sub, x := n, y := 2 };
+  have w := { op := Cross282.Cost.Op.sub, x := r, y := 2 };
+  have p := { op := Cross282.Cost.Op.mul, x := h.val, y := w.val };
+  have z := { op := Cross282.Cost.Op.minimum, x := p.val, y := m };
+  have lg := { op := Cross282.Cost.Op.lg, x := z.val, y := 0 };
+  have t := { op := Cross282.Cost.Op.add, x := lg.val, y := 1 };
+  { height := h.val, width := w.val, upper := z.val, fuel := t.val, code := [h, w, p, z, lg, t] }
+def Cross282.Cost.input : ℕ → ℕ → ℕ → Cross282.Cost.Block :=
+fun n r m =>
+  [{ op := Cross282.Cost.Op.copy, x := n, y := 0 }, { op := Cross282.Cost.Op.copy, x := r, y := 0 },
+    { op := Cross282.Cost.Op.copy, x := m, y := 0 }, { op := Cross282.Cost.Op.mul, x := n, y := r },
+    { op := Cross282.Cost.Op.le, x := m, y := n * r }, { op := Cross282.Cost.Op.lt, x := n, y := 1 },
+    { op := Cross282.Cost.Op.lt, x := r, y := 1 }, { op := Cross282.Cost.Op.minimum, x := n, y := r },
+    { op := Cross282.Cost.Op.lt, x := min n r, y := 3 }]
+def Cross282.Cost.output : ℕ → Cross282.Cost.Block :=
+fun x => [{ op := Cross282.Cost.Op.copy, x := x, y := 0 }]
+def Cross282.Cost.run : ℕ → ℕ → ℕ → Cross282.Cost.Run :=
+fun n r m =>
+  if min n r < 3 then { answer := 0, rounds := 0, trace := [Cross282.Cost.input n r m, Cross282.Cost.output 0] }
+  else
+    have s := Cross282.Cost.prepare n r m;
+    have z := Cross282.Cost.search s.height s.width m s.fuel 0 s.upper;
+    { answer := z.answer, rounds := z.rounds,
+      trace := (Cross282.Cost.input n r m ++ s.code) :: (z.trace ++ [Cross282.Cost.output z.answer]) }
+Cross282.Cost.run_value : ∀ (n r m : ℕ),
+  (Cross282.Cost.run n r m).answer = if min n r < 3 then 0 else Cross282.selectCount (n - 2) (r - 2) m
+'Cross282.Cost.run_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.Cost.upper : ℕ → ℕ → ℕ → ℕ :=
+fun n r m => min ((n - 2) * (r - 2)) m
+@Cross282.Cost.no_rounds : ∀ {n r m : ℕ}, Cross282.Cost.upper n r m = 0 → (Cross282.Cost.run n r m).rounds = 0
+'Cross282.Cost.no_rounds' depends on axioms: [propext]
+@Cross282.Cost.run_safe : ∀ {n r m : ℕ},
+  1 ≤ n →
+    1 ≤ r →
+      m ≤ n * r →
+        have z := Cross282.Cost.run n r m;
+        z.answer ≤ n * r ∧
+          z.rounds ≤ Cross282.Cost.bits (Cross282.Cost.upper n r m) ∧
+            z.trace.length ≤ z.rounds + 3 ∧ ∀ f ∈ z.trace, Cross282.Cost.Small (n * r + 1) f
+'Cross282.Cost.run_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.Cost.bit_bound : ∀ {n r m : ℕ},
+  1 ≤ n →
+    1 ≤ r →
+      m ≤ n * r →
+        have z := Cross282.Cost.run n r m;
+        (z.answer = if min n r < 3 then 0 else Cross282.selectCount (n - 2) (r - 2) m) ∧
+          Cross282.Cost.bits z.answer ≤ Cross282.Cost.B n r ∧
+            z.rounds ≤ Cross282.Cost.B n r ∧
+              (∀ f ∈ z.trace, ∀ i ∈ f, i.width ≤ 8 * Cross282.Cost.B n r) ∧
+                Cross282.Cost.time z.trace ≤ 1048576 * Cross282.Cost.B n r ^ 3 ∧
+                  Cross282.Cost.space z.trace ≤ 8192 * Cross282.Cost.B n r
+'Cross282.Cost.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Cross282.Cost.Loop : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+number of parameters: 3
+constructors:
+Cross282.Cost.Loop.done : ∀ {H W m : ℕ} (lo : ℕ), Cross282.Cost.Loop H W m lo lo lo 0
+Cross282.Cost.Loop.yes : ∀ {H W m lo hi x c : ℕ},
+  lo < hi →
+    (lo + hi + 1) / 2 ≤ Cross282.capacity H W (m - (lo + hi + 1) / 2) →
+      Cross282.Cost.Loop H W m ((lo + hi + 1) / 2) hi x c → Cross282.Cost.Loop H W m lo hi x (c + 1)
+Cross282.Cost.Loop.no : ∀ {H W m lo hi x c : ℕ},
+  lo < hi →
+    ¬(lo + hi + 1) / 2 ≤ Cross282.capacity H W (m - (lo + hi + 1) / 2) →
+      Cross282.Cost.Loop H W m lo ((lo + hi + 1) / 2 - 1) x c → Cross282.Cost.Loop H W m lo hi x (c + 1)
+@Cross282.Cost.search_loop : ∀ {H W m t lo hi : ℕ},
+  lo ≤ hi →
+    hi ≤ m →
+      hi - lo < 2 ^ t →
+        Cross282.Cost.Loop H W m lo hi (Cross282.Cost.search H W m t lo hi).answer
+          (Cross282.Cost.search H W m t lo hi).rounds
+'Cross282.Cost.search_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cross282.Cost.run_loop : ∀ {n r m : ℕ},
+  3 ≤ min n r →
+    Cross282.Cost.Loop (n - 2) (r - 2) m 0 (Cross282.Cost.upper n r m) (Cross282.Cost.run n r m).answer
+      (Cross282.Cost.run n r m).rounds
+'Cross282.Cost.run_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.MainClaim : Prop :=
+∀ (n r m : ℕ),
+  0 < n →
+    0 < r →
+      m ≤ n * r →
+        have z := Cross282.Cost.run n r m;
+        Cross282.isMaximum n r m z.answer ∧
+          z.answer = Cross282.optimum n r m ∧
+            Cross282.Cost.bits z.answer ≤ Cross282.Cost.B n r ∧
+              z.rounds ≤ Cross282.Cost.B n r ∧
+                (∀ f ∈ z.trace, ∀ i ∈ f, i.width ≤ 8 * Cross282.Cost.B n r) ∧
+                  Cross282.Cost.time z.trace ≤ 1048576 * Cross282.Cost.B n r ^ 3 ∧
+                    Cross282.Cost.space z.trace ≤ 8192 * Cross282.Cost.B n r
+Cross282.main_result : Cross282.MainClaim
+'Cross282.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cross282.CapacityClaim : Prop :=
+∀ (H W b : ℕ),
+  0 < H →
+    0 < W →
+      (∃ A ⊆ Cross282.inside H W, (Cross282.halo A).card ≤ A.card + b ∧ A.card = Cross282.capacity H W b) ∧
+        ∀ A ⊆ Cross282.inside H W, (Cross282.halo A).card ≤ A.card + b → A.card ≤ Cross282.capacity H W b
+Cross282.capacity_exact : Cross282.CapacityClaim
+'Cross282.capacity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit 0 elapsed 2.53
+axiom checks 58
++ leanchecker -v Budget
+replaying Budget
+exit 0 elapsed 4.574
++ leanchecker -v Board
+replaying Board
+exit 0 elapsed 3.68
++ leanchecker -v Filling
+replaying Filling
+exit 0 elapsed 3.847
++ leanchecker -v Upper
+replaying Upper
+exit 0 elapsed 3.906
++ leanchecker -v Lower
+replaying Lower
+exit 0 elapsed 3.849
++ leanchecker -v Result
+replaying Result
+exit 0 elapsed 4.08
++ leanchecker -v Cost
+replaying Cost
+exit 0 elapsed 3.606
++ leanchecker -v Contracts
+replaying Contracts
+exit 0 elapsed 4.078
+Tue Dec 29 02:11:52 UTC 2026
