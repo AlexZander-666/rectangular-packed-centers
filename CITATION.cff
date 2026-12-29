@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article when using these results."
+type: software
+title: "Maximizing packed cells in a rectangle at fixed occupancy"
+version: "1.0.0"
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology
+    email: luoxj@ecust.edu.cn
+license: Apache-2.0

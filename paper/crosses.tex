@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Maximizing packed cells in a rectangle at fixed occupancy},
+pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\title{Maximizing packed cells in a rectangle\\at fixed occupancy}
+\author{Bowen Zuo\quad and\quad Xiaojuan Luo\thanks{Corresponding author.
+Both authors are at East China University of Science and Technology.
+Email addresses \texttt{blackwhitez246@gmail.com} (B. Zuo) and
+\texttt{luoxj@ecust.edu.cn} (X. Luo).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An occupied cell is packed if all four of its orthogonal neighbours exist and are occupied.
+We determine the maximum number of packed cells among all placements of a prescribed number of occupied cells on a rectangular board. The key is an explicit inverse vertex-boundary profile with two independent coordinate bounds. Its evaluation uses a constant number of integer operations. A single binary search then gives the answer in cubic bit time and linear working space in the bit length of the board area. When the two arms of a candidate shape need one row too many, we recover the optimal value by redistributing the boundary savings or dropping a column.
+\end{abstract}
+
+\section{The boundary budget}
+
+Three centres in a single row require at least eleven occupied cells. Three centres in an L require only ten. Thus an optimal arrangement in the plane may fail to fit the allowed rectangle, even when the rectangle has room for the centres separately.
+
+We use the rectangular packed statistic of Dahlen \cite[Section 7]{D}. On an $n$ by $r$ board with $n,r\ge 1$, each cell is either occupied or empty. A packed centre and its four orthogonal neighbours form a fully occupied cross. Boundary cells cannot be centres. For a set $A$ of possible centres let $V(A)$ be the union of their crosses and put $\beta(A)=|V(A)|-|A|$. All five cells are counted even at the edge of the allowed centre region.
+
+The neighbourhood expansion in \cite[Theorem 7.1]{D} counts boards by their packed statistic. In its subset expansion, marking occupied cells by $u$ replaces the weight $2^{nr-|V(A)|}$ by $u^{|V(A)|}(1+u)^{nr-|V(A)|}$, since the cells outside the union are free. We seek the largest attainable score at a given occupancy without enumerating these subsets.
+Gupta, Levcovitz, Margolis and Stark \cite[Definition 5.1 and Theorem 7.8]{G} characterize planar vertex-boundary minimizers using diagonal boxes. Pullagurla \cite[Theorem 3]{P} counts square-grid animals at the unrestricted minimum site perimeter. We impose bounds on both ordinary coordinates, including cases where no planar minimizer fits. Our argument is self-contained. We write $(z)_+=\max(0,z)$.
+
+Suppose $n,r\ge3$. Write $H=n-2$ and $W=r-2$. Let $M(b)$ be the largest size of a subset of the inner $H$ by $W$ rectangle with $\beta(A)\le b$. The empty set has boundary zero. For integers $t\ge0$ put
+\[
+ g(t)=\fl{(t+1)^2/4},\qquad G(t)=g(\fl{t/2})+g(\ce{t/2}).
+\]
+Extend $G$ by zero on negative integers.
+\begin{thm}\label{main}
+For any nonnegative integer $b$, $M(b)=0$ if $b<4$. Otherwise
+\begin{equation}\label{cap}
+ L=\fl{(b-2)/2},\quad h=\min(H,L),\quad w=\min(W,L),\quad
+ M(b)=hw-G(2(h+w)-b).
+\end{equation}
+For every integer $0\le m\le nr$, the greatest packed count at exactly $m$ occupied cells is
+\begin{equation}\label{answer}
+ \max\{k\in\mathbb Z:0\le k\le \min(HW,m),\quad k\le M(m-k)\}.
+\end{equation}
+If either board dimension is below three, the answer is zero. In all cases the value can be computed in $O(B^3)$ bit operations with $O(B)$ working bits, where $B=\ce{\log_2(2+nr)}$.
+\end{thm}
+
+When $H,W\ge L$ and $b\ge4$, formula \eqref{cap} gives $\ce{L^2/2}$ for $b=2L+2$ and $L(L+1)/2$ for $b=2L+3$, by substitution in $G$. For $b=4$ or $b\ge6$ these values equal $\fl{b^2/8-b/2+1}$, the maximum size at exact site perimeter $b$ for connected polyominoes in the plane \cite[Theorem 4.1]{S}. Our budget is an upper bound, so $M(5)=1$ as well. Centre sets need not be connected.
+
+For example, on a $4$ by $4$ board the least boundary budgets for one through four centres are $4,6,7,8$. Adding the centre counts gives $5,8,10,12$, in agreement with \cite[Example 7.2]{D}.
+
+\begin{lem}\label{prune}
+If a set of $s$ centres has boundary at most $b$, then for each $0\le k\le s$ some subset of size $k$ has boundary at most $b$.
+\end{lem}
+\begin{proof}
+Choose a centre in the topmost occupied centre row. The cell immediately above it lies in its cross and in no other selected cross. Removing this centre decreases the union size by at least one. Repeat.
+\end{proof}
+Any $k$ packed centres have union size at most $m$. Conversely, if $k\le M(m-k)$, use Lemma~\ref{prune} to obtain $k$ centres whose union has size at most $m$. Occupy that union and fill arbitrarily to $m$ cells, which is possible since $m\le nr$. This gives at least $k$ packed centres. Maximizing proves \eqref{answer}.
+
+\section{Reduction to two arms}
+
+A profile has a peak row of width $w>0$ and two arms, one above and one below. On each arm the positive widths $y_1,\dots,y_\ell$ decrease weakly from $y_0=w$. Use contiguous rows. In a row of width $t$ take the integer columns in
+\[
+ [c-\fl{t/2},c+\ce{t/2}),\qquad c=\fl{(W+2)/2},
+\]
+numbering the inner columns from $1$ to $W$. These segments are nested. Expanding a nonempty segment by one on each side gives the segment of width $t+2$, with the two outer columns available. Hence the peak contributes $w+2$ cells to the union. Each arm contributes
+\begin{equation}\label{arm}
+ \sum_{i=1}^{\ell}\max(y_i+2,y_{i-1})+y_\ell .
+\end{equation}
+The last term counts the next empty row. When $\ell=0$ it is $w$.
+
+\begin{lem}\label{compress}
+Every nonempty centre set admits a profile fitting the same inner rectangle with at least as many centres and no larger external boundary.
+\end{lem}
+\begin{proof}
+Choose a widest row and keep its width. Its union row already contains at least $w+2$ cells, using the two exterior neighbours of its extreme centres. Consider each side separately, reading away from this row. Retain only nonempty rows and replace each retained width by the largest original width from that row onwards. These widths fit and their sum does not decrease.
+
+Here is a boundary accounting that also covers internal empty rows. Suppose the preceding old width is $p$, the preceding new width is $q>0$, and $q$ dominates $p$ and all remaining widths. Let $y$ be the maximum remaining width, zero for an empty list. Include a terminal empty row after the list. We claim that the new side contribution to boundary minus the old one is at most
+\[
+ q-\max(p,y).
+\]
+For the empty list the terminal contributions are $q$ and at least $p$. For a first row of width zero the original union in that row has at least $p$ cells. Skip it and apply induction with preceding widths $0,q$. The difference is at most $q-y-p$.
+
+For a first width $x>0$, the replacement width is $y\ge x$. The tail has preceding widths $x,y$, so its difference is at most zero by induction since $y$ is the maximum of $x$ and the tail widths. The first original row pays at least $\max(2,p-x)$ in boundary. The replacement pays $\max(2,q-y)$ by \eqref{arm}. If $p\le y$ the increase is at most $q-y$. If $p>y$, then $q-y\le(q-p)+(p-x)$, so the increase is at most $q-p$. This proves the claim. At the peak $p=q=w$, so neither side increases the boundary. The two new arms together use at most the available rows.
+\end{proof}
+
+\section{Optimizing the spans}
+Set $h=1+\ell_1+\ell_2$ for a profile. On one arm write $a_i=y_{i-1}-y_i$ and $d=\sum_i\min(2,a_i)$. By \eqref{arm} its boundary contribution is
+\[
+ 2\ell+y_\ell+\sum_i\pos{a_i-2}=2\ell+w-d.
+\]
+Consequently
+\begin{equation}\label{bdry}
+ \beta=2(h+w)-d_1-d_2,\qquad 0\le d_j\le \min(2\ell_j,w-1).
+\end{equation}
+Thus $\beta\ge 2h+2$ and $\beta\ge2w+2$. This proves the zero case of the theorem and bounds both spans by $L$.
+
+Each step after row $i$ saves at most two units, so $w-y_i\ge\pos{d-2(\ell-i)}$. For $d\le2\ell$ the total area missing on this arm is at least
+\[
+ \sum_{j\ge0}\pos{d-2j}=g(d).
+\]
+The sum is $s(s+1)$ for $d=2s$ and $(s+1)^2$ for $d=2s+1$. Since $g(t)-g(t-1)=\ce{t/2}$ for $t\ge1$, moving one unit from the larger saving to the smaller whenever they differ by at least two cannot increase the loss. By \eqref{bdry}, at budget $b$ the area is therefore at most
+\[
+ F_b(h,w)=hw-G(2(h+w)-b).
+\]
+This calculation permits balanced savings even when their two arms together would require too many rows.
+
+The bound is nondecreasing in each span up to $L$. Indeed the successive differences of $G$ repeat each positive-index difference of $g$ twice, with zeros at nonpositive indices. On increasing width from $w-1$ to $w$, put $s=2(h+w)-b\le2h-2$. If $h\ge2$, the increase in loss is at most
+\[
+ G(s)-G(s-2)\le G(2h-2)-G(2h-4)=2\fl{h/2}\le h.
+\]
+For $h=1$ it is zero. The same argument applies to height by symmetry. Lemma~\ref{compress} now gives the upper bound in \eqref{cap}.
+
+\section{Realizing the bound}
+Use $h,w$ from \eqref{cap} and set $D=\pos{2(h+w)-b}$. Then $D\le2\min(h-1,w-1)$. For a saving $0\le d\le w-1$ and $\ell\ge\ce{d/2}$ take
+\[
+ y_i=w-\pos{d-2(\ell-i)}\qquad (0\le i\le\ell).
+\]
+The widths start at $w$, end at $w-d\ge1$ and drop by at most two. The saving is $d$ and the loss is exactly $g(d)$.
+
+Try $x=\fl{D/2}$ and $y=\ce{D/2}$ as the two savings. If $\ce{x/2}+\ce{y/2}\le h-1$, allot the first arm $\ce{x/2}$ rows and the second the remaining $h-1-\ce{x/2}$. The profile has area $hw-G(D)$ and boundary $2(h+w)-D\le b$.
+
+When $D$ is odd the required number of rows is $\ce{D/2}\le h-1$. For $D=2t$ even it is $t$ if $t$ is even and $t+1$ otherwise. Hence failure occurs only for $t=h-1$ odd, $w\ge h$ and $b=2w+2$.
+If $w>h$, take savings $t-1,t+1$. Both are even and at most $w-1$, using exactly $t$ rows. Their total loss is unchanged because the two increments of $g$ at $t,t+1$ coincide.
+
+If $w=h=2s$, use peak width $h-1$ and two savings $h-2$. The arms require $h-2$ rows in total. Use the extra row to extend the plateau. The boundary is $2h+2=b$ and the area is
+\[
+ h(h-1)-2g(h-2)=h^2-2g(h-1)=h^2/2.
+\]
+This includes $h=2$. The maximal numerical bound is attained although the construction can use a smaller span. This completes the proof of \eqref{cap}.
+
+\section{Evaluation and verification}
+For $n,r\ge3$, start with $l=0$ and $u=\min(HW,m)$. While $l<u$, take $k=\fl{(l+u+1)/2}$. If $k\le M(m-k)$, set $l=k$. Otherwise set $u=k-1$. Return $l$. The predicate is true at zero and downward closed since $M$ is nondecreasing. The last true value stays in the interval and the new endpoint difference is at most $\fl{(u-l)/2}$ using the old endpoints. This proves termination and correctness.
+
+If $m=0$ the loop is empty. For a single inner row, $q>0$ centres require at least $q+2$ cells on the middle row and $q$ on each adjacent row. Consecutive centres attain this cost. For $n,r\ge3$ the union of all inner crosses misses exactly the four outer corners, giving saturation at $m=nr-4$. All formulas for the optimum are invariant under transposition.
+
+Use binary inputs without redundant leading zeros. The interval initially has difference at most $nr$, so at most $B$ iterations suffice. Each uses a constant number of additions, truncated subtractions, comparisons, shifts and products. Even the squared terms are bounded by a constant times $(nr+1)^2$, hence have $O(B)$ bits. Shift-and-add multiplication uses $O(B^2)$ bit operations and an $O(B)$-bit accumulator. Reuse the registers at every iteration. This proves the complexity bounds. The algorithm outputs only the number, so it need not construct or prune individual cells.
+
+The accompanying Lean development proves the board optimum and the cost bounds together in \texttt{Cross282.main\_result}. The arithmetic model charges a linear cost in the largest operand or result width for elementary operations and a quadratic cost for multiplication and bit-length scans. It bounds working storage by the largest block reservation. The trace used in the proof is not stored by the iterative algorithm. The formal cost is for this model and makes no timing claim for a particular interpreter.
+
+More explicitly, let $a$ be the largest bit length of the two operands and result of an instruction, with zero occupying one bit. The model charges $64a^2$ units for a product or a bit-length scan and $64a$ for other instructions. It reserves $16a$ working bits per instruction, added within a block and reused across blocks. With at most $64$ instructions per block, at most $4B$ blocks including input and output, and $a\le8B$, this gives the respective upper bounds $2^{20}B^3$ and $2^{13}B$.
+
+\paragraph{Contributions.} Bowen Zuo provided the ideas, decisions and methods and coordinated the work. Xiaojuan Luo oversaw the research direction. AI assisted with code, formal proofs and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{D} E. Dahlen, On packed passenger permutations, 2026,
+\href{https://arxiv.org/abs/2611.07204v1}{arXiv:2611.07204v1}.
+\bibitem{G} R. Gupta, I. Levcovitz, A. Margolis and E. Stark, Planar lattice subsets with minimal vertex boundary, \emph{Electron. J. Combin.} 28 (2021), P3.57.
+\href{https://doi.org/10.37236/10055}{doi:10.37236/10055}.
+\bibitem{P} A. R. Pullagurla, How many lattice animals have minimum site perimeter? Exact counts, symmetries and subexponential growth on hexagonal and square grids, version 2, 2026. \href{https://doi.org/10.5281/zenodo.25593509}{doi:10.5281/zenodo.25593509}.
+\bibitem{S} N. Sieben, \href{https://jan.ucc.nau.edu/~ns46/research/ws.pdf}{Polyominoes with minimum site-perimeter and full set achievement games}, author's manuscript, Theorem 4.1.
+\end{thebibliography}
+\end{document}
